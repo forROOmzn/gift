@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Romaissa Meziani - A Tribute</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Crimson Text', serif;
+            background: linear-gradient(135deg, #1a0e0a 0%, #654321 20%, #8B4513 40%, #A0522D 70%, #CD853F 100%);
+            min-height: 100vh; overflow-x: hidden; position: relative; color: #f8f9fa;
+        }
+
+        body::before {
+            content: ''; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 1; pointer-events: none;
+            background: 
+                radial-gradient(circle at 30% 20%, rgba(255,215,0,0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255,165,0,0.12) 0%, transparent 60%),
+                radial-gradient(circle at 10% 80%, rgba(255,140,0,0.1) 0%, transparent 40%);
+            animation: backgroundPulse 12s ease-in-out infinite alternate;
+        }
+
+        @keyframes backgroundPulse {
+            0% { opacity: 0.4; transform: scale(1) rotate(0deg); }
+            100% { opacity: 0.8; transform: scale(1.1) rotate(2deg); }
+        }
+
+        .particle-system {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2;
+        }
+
+        .particle {
+            position: absolute; width: 4px; height: 4px; border-radius: 50%; 
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            animation: floatParticle 20s linear infinite;
+            box-shadow: 0 0 10px rgba(255,215,0,0.8);
+        }
+
+        @keyframes floatParticle {
+            0% { transform: translateY(100vh) translateX(0) scale(0); opacity: 0; }
+            10% { opacity: 1; transform: translateY(80vh) translateX(50px) scale(1); }
+            90% { opacity: 1; transform: translateY(10vh) translateX(-30px) scale(0.5); }
+            100% { transform: translateY(-10vh) translateX(100px) scale(0); opacity: 0; }
+        }
+
+        .floating-leaves {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3;
+        }
+
+        .leaf {
+            position: absolute; width: 18px; height: 18px; border-radius: 0 100% 0 100%;
+            background: linear-gradient(135deg, #228B22, #32CD32, #90EE90, #98FB98);
+            animation: floatAndSway 18s ease-in-out infinite;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+            filter: drop-shadow(0 2px 4px rgba(34,139,34,0.6));
+        }
+
+        @keyframes floatAndSway {
+            0%, 100% { transform: translateY(0) translateX(0) rotate(0deg) scale(1); opacity: 0.8; }
+            25% { transform: translateY(-60px) translateX(40px) rotate(90deg) scale(1.2); opacity: 1; }
+            50% { transform: translateY(-30px) translateX(-25px) rotate(180deg) scale(0.8); opacity: 0.6; }
+            75% { transform: translateY(-45px) translateX(35px) rotate(270deg) scale(1.1); opacity: 0.9; }
+        }
+
+        .loading-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1000;
+            background: radial-gradient(ellipse at center, #2d1810 0%, #654321 40%, #8B4513 100%);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            animation: fadeOut 2.5s ease-in-out 6s forwards;
+        }
+
+        .graduation-cap {
+            font-size: 14rem; margin-bottom: 40px;
+            animation: ultimateCapAnimation 4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            filter: drop-shadow(0 0 80px rgba(255,215,0,1)) drop-shadow(0 0 160px rgba(255,165,0,0.7));
+        }
+
+        @keyframes ultimateCapAnimation {
+            0% {
+                opacity: 0; transform: scale(0.1) rotate(-360deg) translateY(300px);
+                filter: blur(40px) hue-rotate(180deg);
+            }
+            30% {
+                opacity: 0.7; transform: scale(0.7) rotate(-180deg) translateY(50px);
+                filter: blur(15px) hue-rotate(90deg);
+            }
+            70% {
+                opacity: 1; transform: scale(1.3) rotate(30deg) translateY(-30px);
+                filter: blur(2px) hue-rotate(0deg);
+            }
+            100% {
+                opacity: 1; transform: scale(1) rotate(0deg) translateY(0);
+                filter: blur(0) drop-shadow(0 0 80px rgba(255,215,0,0.9));
+            }
+        }
+
+        .rooo-text {
+            font-family: 'Playfair Display', serif; font-size: 12rem; font-weight: 700; 
+            letter-spacing: 0.4em; margin-bottom: 30px;
+            background: linear-gradient(45deg, #FF6B35, #F7931E, #FFD700, #FFA500, #FF4500, #DC143C, #FFD700);
+            background-size: 400% 400%; -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: ultimateRoooAnimation 4s cubic-bezier(0.68, -0.55, 0.265, 1.55), rainbowShift 2s ease-in-out infinite;
+            filter: drop-shadow(0 0 30px rgba(255,215,0,0.8));
+        }
+
+        @keyframes rainbowShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes ultimateRoooAnimation {
+            0% {
+                opacity: 0; transform: scale(0.05) rotate(-180deg) translateY(400px);
+                filter: blur(50px); letter-spacing: 5em;
+            }
+            50% {
+                opacity: 0.8; transform: scale(1.4) rotate(20deg) translateY(-50px);
+                filter: blur(5px); letter-spacing: 1em;
+            }
+            100% {
+                opacity: 1; transform: scale(1) rotate(0deg) translateY(0);
+                filter: blur(0); letter-spacing: 0.4em;
+            }
+        }
+
+        .loading-subtitle {
+            font-family: 'Playfair Display', serif; font-size: 2.5rem; font-style: italic;
+            color: #FFD700; opacity: 0;
+            animation: subtitleFadeIn 2s ease-in-out 3s forwards;
+            text-shadow: 0 8px 20px rgba(0,0,0,0.8);
+        }
+
+        @keyframes subtitleFadeIn {
+            0% { opacity: 0; transform: translateY(40px) scale(0.8); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes fadeOut {
+            to { opacity: 0; visibility: hidden; }
+        }
+
+        .main-content {
+            opacity: 0; animation: fadeIn 3s ease-in-out 6.5s forwards;
+            padding: 80px 20px; max-width: 600px; margin: 0 auto; text-align: center;
+            position: relative; z-index: 10;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(80px) scale(0.9); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .header { padding: 60px 0; margin-bottom: 60px; }
+
+        .teacher-name {
+            font-family: 'Playfair Display', serif; font-size: 3.5rem; font-weight: 700;
+            color: #FFD700; margin-bottom: 30px; letter-spacing: 0.1em;
+            text-shadow: 0 8px 16px rgba(0,0,0,0.7);
+            animation: nameGlow 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes nameGlow {
+            0% { text-shadow: 0 8px 16px rgba(0,0,0,0.7), 0 0 30px rgba(255,215,0,0.5); }
+            100% { text-shadow: 0 8px 16px rgba(0,0,0,0.7), 0 0 50px rgba(255,215,0,0.8); }
+        }
+
+        .subtitle {
+            font-size: 1.4rem; color: #F5DEB3; margin-bottom: 25px; font-style: italic;
+            opacity: 0.95; text-shadow: 0 4px 8px rgba(0,0,0,0.5);
+        }
+
+        .main-title {
+            font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 600;
+            color: #FFF8DC; text-shadow: 0 6px 12px rgba(0,0,0,0.6);
+        }
+
+        .features-container {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 30px; margin: 60px 0;
+        }
+
+        .feature-card {
+            background: rgba(139,69,19,0.3); backdrop-filter: blur(20px);
+            border: 2px solid rgba(205,133,63,0.4); border-radius: 25px;
+            padding: 40px 30px; cursor: pointer; position: relative; overflow: hidden;
+            transition: all 0.6s cubic-bezier(0.25,0.46,0.45,0.94);
+        }
+
+        .feature-card::before {
+            content: ''; position: absolute; top: -50%; left: -50%; 
+            width: 200%; height: 200%; background: linear-gradient(45deg, transparent, rgba(255,215,0,0.1), transparent);
+            transform: rotate(45deg); transition: all 0.6s ease;
+            opacity: 0;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px) scale(1.05) rotateX(8deg);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+            border-color: rgba(255,215,0,0.8);
+            background: rgba(160,82,45,0.5);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1; transform: rotate(45deg) translate(50%, 50%);
+        }
+
+        .feature-icon {
+            font-size: 3.5rem; margin-bottom: 20px; display: block;
+            filter: drop-shadow(0 6px 12px rgba(0,0,0,0.6));
+            transition: transform 0.4s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.2) rotateY(360deg);
+        }
+
+        .feature-title {
+            font-size: 1.2rem; font-weight: 600; color: #FFF8DC;
+            line-height: 1.6; text-shadow: 0 4px 8px rgba(0,0,0,0.6);
+        }
+
+        .modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9); z-index: 2000; 
+            backdrop-filter: blur(10px);
+            animation: modalFadeIn 0.6s cubic-bezier(0.25,0.46,0.45,0.94);
+        }
+
+        .modal-content {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+            background: rgba(139,69,19,0.95); backdrop-filter: blur(30px);
+            border: 3px solid rgba(255,215,0,0.6); border-radius: 35px;
+            padding: 50px 40px; max-width: 500px; width: 90%; text-align: center;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.8);
+        }
+
+        .modal-text {
+            color: #FFF8DC; font-size: 1.3rem; line-height: 1.9; margin-bottom: 35px;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.7);
+        }
+
+        .close-btn {
+            background: linear-gradient(135deg,#8B4513,#A0522D,#CD853F); color: white; border: none;
+            padding: 20px 40px; border-radius: 40px; cursor: pointer; font-size: 1.2rem;
+            font-weight: 600; transition: all 0.5s ease;
+            box-shadow: 0 10px 30px rgba(139,69,19,0.7);
+        }
+
+        .close-btn:hover {
+            transform: translateY(-5px); box-shadow: 0 15px 40px rgba(139,69,19,0.9);
+        }
+
+        .special-btn {
+            background: linear-gradient(135deg,#228B22,#32CD32,#90EE90); color: white; border: none;
+            padding: 25px 50px; border-radius: 40px; font-size: 1.4rem; font-weight: 600;
+            cursor: pointer; margin: 60px 0; transition: all 0.6s ease;
+            box-shadow: 0 12px 35px rgba(34,139,34,0.7);
+            animation: buttonPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes buttonPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .special-btn:hover {
+            transform: translateY(-8px) scale(1.08); 
+            box-shadow: 0 20px 50px rgba(34,139,34,0.8);
+        }
+
+        .falling-leaves-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 1500; display: none;
+        }
+
+        .falling-leaf {
+            position: absolute; width: 30px; height: 30px; border-radius: 0 100% 0 100%;
+            background: linear-gradient(45deg,#228B22,#32CD32,#90EE90); 
+            animation: fallDown 8s ease-out;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5));
+        }
+
+        @keyframes fallDown {
+            0% { transform: translateY(-200px) rotate(0deg) scale(0.2); opacity: 1; }
+            25% { transform: translateY(25vh) rotate(90deg) scale(1.5); opacity: 0.9; }
+            50% { transform: translateY(50vh) rotate(180deg) scale(1.2); opacity: 0.8; }
+            75% { transform: translateY(75vh) rotate(270deg) scale(1); opacity: 0.6; }
+            100% { transform: translateY(120vh) rotate(360deg) scale(0.1); opacity: 0; }
+        }
+
+        .signature {
+            margin-top: 80px; font-size: 1.3rem; color: #D2B48C; font-style: italic;
+            opacity: 0.9; font-family: 'Playfair Display', serif;
+            animation: signatureGlow 5s ease-in-out infinite alternate;
+        }
+
+        @keyframes signatureGlow {
+            0% { text-shadow: 0 4px 8px rgba(0,0,0,0.5); }
+            100% { text-shadow: 0 4px 8px rgba(0,0,0,0.5), 0 0 20px rgba(210,180,140,0.6); }
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.3) rotate(-10deg); }
+            to { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+
+        @media (max-width: 768px) {
+            .graduation-cap { font-size: 10rem; }
+            .rooo-text { font-size: 8rem; }
+            .teacher-name { font-size: 2.8rem; }
+            .main-title { font-size: 1.7rem; }
+            .features-container { grid-template-columns: 1fr; gap: 25px; }
+            .feature-card { padding: 35px 25px; }
+            .modal-content { padding: 40px 30px; }
+        }
+
+        .leaf:nth-child(1) { top: 5%; left: 10%; animation-delay: 0s; }
+        .leaf:nth-child(2) { top: 15%; right: 15%; animation-delay: 4s; }
+        .leaf:nth-child(3) { top: 25%; left: 25%; animation-delay: 8s; }
+        .leaf:nth-child(4) { top: 35%; right: 30%; animation-delay: 2s; }
+        .leaf:nth-child(5) { top: 45%; left: 5%; animation-delay: 6s; }
+        .leaf:nth-child(6) { top: 55%; right: 12%; animation-delay: 10s; }
+        .leaf:nth-child(7) { top: 65%; left: 35%; animation-delay: 3s; }
+        .leaf:nth-child(8) { top: 75%; right: 25%; animation-delay: 7s; }
+        .leaf:nth-child(9) { top: 12%; left: 55%; animation-delay: 5s; }
+        .leaf:nth-child(10) { top: 32%; right: 8%; animation-delay: 9s; }
+
+        .particle:nth-child(1) { left: 10%; animation-delay: 0s; animation-duration: 15s; }
+        .particle:nth-child(2) { left: 20%; animation-delay: 3s; animation-duration: 18s; }
+        .particle:nth-child(3) { left: 30%; animation-delay: 6s; animation-duration: 22s; }
+        .particle:nth-child(4) { left: 40%; animation-delay: 2s; animation-duration: 20s; }
+        .particle:nth-child(5) { left: 50%; animation-delay: 8s; animation-duration: 16s; }
+        .particle:nth-child(6) { left: 60%; animation-delay: 4s; animation-duration: 19s; }
+        .particle:nth-child(7) { left: 70%; animation-delay: 7s; animation-duration: 21s; }
+        .particle:nth-child(8) { left: 80%; animation-delay: 1s; animation-duration: 17s; }
+        .particle:nth-child(9) { left: 90%; animation-delay: 5s; animation-duration: 23s; }
+        .particle:nth-child(10) { left: 15%; animation-delay: 9s; animation-duration: 24s; }
+    </style>
+</head>
+<body>
+    <div class="particle-system">
+        <div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div>
+        <div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    </div>
+
+    <div class="floating-leaves">
+        <div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div>
+        <div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div>
+    </div>
+
+    <div class="loading-screen">
+        <div class="graduation-cap">🎓</div>
+        <div class="rooo-text">ROOO</div>
+        <div class="loading-subtitle">Welcome رميساااء</div>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <h1 class="teacher-name">Teacher Romaissa Meziani</h1>
+            <p class="subtitle">No one will ever replace you — best teacher for life</p>
+            <h2 class="main-title">An exceptional teacher</h2>
+        </div>
+
+        <div class="features-container">
+            <div class="feature-card" onclick="openModal('beauty')">
+                <span class="feature-icon">👑</span>
+                <div class="feature-title">Captivating Beauty</div>
+            </div>
+            <div class="feature-card" onclick="openModal('teaching')">
+                <span class="feature-icon">📚</span>
+                <div class="feature-title">Wonderful Teaching Style</div>
+            </div>
+            <div class="feature-card" onclick="openModal('personality')">
+                <span class="feature-icon">⭐</span>
+                <div class="feature-title">Distinguished Personality</div>
+            </div>
+            <div class="feature-card" onclick="openModal('thanks')">
+                <span class="feature-icon">🙏</span>
+                <div class="feature-title">Thank You</div>
+            </div>
+        </div>
+
+        <button class="special-btn" onclick="showSpecialMessage()">Special Message</button>
+        <div class="signature">From Aksa Youcef</div>
+    </div>
+
+    <div id="modal" class="modal" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <p id="modal-text" class="modal-text"></p>
+            <button class="close-btn" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <div id="falling-leaves-container" class="falling-leaves-container"></div>
+
+    <script>
+        const messages = {
+            beauty: "I'm not a fortune teller, but I'm absolutely sure that if u entered a beauty pageant, u'd have the crown on ur head before the contest even began! 👑✨",
+            teaching: "Her way of explaining? Legendary! She makes even the hardest lesson easy to understand — even if ur brain is completely switched off, you'll still get it!",
+            personality: "A rare soul one of a kind. Even words fall short of describing her",
+            thanks: "Words of thanks fall short before the greatness of what you offer, our dear teacher. Thank you for every moment of knowledge, every word of encouragement, and every smile you brought to our hearts. May God reward you with all goodness for your unlimited giving."
+        };
+
+        function openModal(type) {
+            document.getElementById('modal-text').textContent = messages[type];
+            document.getElementById('modal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        function createEnhancedFallingLeaf() {
+            const leaf = document.createElement('div');
+            leaf.className = 'falling-leaf';
+            leaf.style.left = Math.random() * window.innerWidth + 'px';
+            leaf.style.animationDuration = (Math.random() * 4 + 6) + 's';
+            leaf.style.animationDelay = Math.random() * 3 + 's';
+            
+            const colors = [
+                'linear-gradient(45deg, #228B22, #32CD32, #90EE90)',
+                'linear-gradient(45deg, #006400, #228B22, #3CB371)',
+                'linear-gradient(45deg, #32CD32, #90EE90, #98FB98)',
+                'linear-gradient(45deg, #2E8B57, #3CB371, #66CDAA)'
+            ];
+            leaf.style.background = colors[Math.floor(Math.random() * colors.length)];
+            
+            document.getElementById('falling-leaves-container').appendChild(leaf);
+            setTimeout(() => leaf.remove(), 15000);
+        }
+
+        function showSpecialMessage() {
+            const container = document.getElementById('falling-leaves-container');
+            container.style.display = 'block';
+            
+            const createWave = () => {
+                for (let i = 0; i < 20; i++) {
+                    setTimeout(() => createEnhancedFallingLeaf(), i * 100);
+                }
+            };
+            
+            createWave();
+            setTimeout(createWave, 1500);
+            setTimeout(createWave, 3000);
+            
+            setTimeout(() => {
+                document.getElementById('modal-text').innerHTML = 
+                    "Romaissa Meziani, you are more than just a teacher<br>I'm lucky to have studied with you<br>I learned a lot from you both in studies and beyond<br>Thank you for being part of my life<br><strong>Take care</strong> 💝";
+                document.getElementById('modal').style.display = 'block';
+                
+                setTimeout(() => {
+                    container.style.display = 'none';
+                    container.innerHTML = '';
+                }, 5000);
+            }, 4000);
+        }
+
+        document.addEventListener('keydown', (e) => e.key === 'Escape' && closeModal());
+        window.onclick = (e) => e.target === document.getElementById('modal') && closeModal();
+    </script>
+</body>
+</html>
